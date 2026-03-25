@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rekrutmen Resmi SPG MBG</DARIUS JARVERICK DOM>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            max-width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d00000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Form Pendaftaran SPG MBG Resmi</h2>
+    <p>Silakan isi untuk mengecek kualitas MBG Anda.</p>
+
+    <input type="text" id="nama" placeholder="Nama Lengkap">
+    <input type="text" id="mbg" placeholder="Masukkan MBG Anda">
+
+    <button onclick="cek()">Cek Kualitas MBG</button>
+
+    <div id="hasil" class="result"></div>
+</div>
+
+<script>
+function cek() {
+    let mbg = document.getElementById("mbg").value.toLowerCase();
+    let hasil = document.getElementById("hasil");
+
+    if (!mbg) {
+        hasil.innerHTML = "Isi dulu, calon SPG palsu.";
+        return;
+    }
+
+    let roast = [
+        "MBG Anda basi. Direject.",
+        "MBG Anda seperti sinyal wifi tetangga: hilang timbul.",
+        "Data masuk. Sistem muntah.",
+        "MBG Anda sudah tidak layak edar.",
+        "Direkomendasikan remedi MBG minimal 3 tahun.",
+        "MBG Anda bikin server error."
+    ];
+
+    hasil.innerHTML = roast[Math.floor(Math.random() * roast.length)];
+}
+</script>
+
+</body>
+</html>
